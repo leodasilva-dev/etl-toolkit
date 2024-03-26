@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etl-toolkit"
+version = "0.4.2"
+description = "Small toolkit for building pandas-based ETL pipelines without the framework overhead."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Leo Da Silva" }]
+keywords = ["etl", "pandas", "data-pipeline", "sql", "postgresql"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "sqlalchemy>=2.0",
+    "click>=8.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary>=2.9"]
+parquet = ["pyarrow>=10.0"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+etl-toolkit = "etl_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["etl_toolkit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
